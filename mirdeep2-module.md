@@ -1,23 +1,41 @@
-This module script allows you to run mirdeep2 and/or analyse the output. Requires you install mirdeep2 and update your path. mirdeep2 is a popular miRNA discovery program written in perl. The command line usage is a little complicated so this module allows a configuration file to be used to provide settings.
+mirdeep2 is a popular miRNA discovery program written in perl. The command line usage is a little complicated so this module allows a configuration file to be used to provide settings. It also analyses the output results of mirdeep and provides summary plots. Requires you install mirdeep2 and add it to your path. 
 
-## Usage
+## Command line usage
 
-If you are using Python the modules can be used in another script. This assumes the miRDeep folder is in your path. 
+Installing smallrnaseq will add a mirdeep command that can be used without any python coding.
 
-### Command line:
-
-Run mirdeep using a config file
+Run mirdeep using a configuration file
 ```
 mirdeep2 -c mdp.conf -r
 ```
 
-### Code examples:
+Config file format is as follows:
+```
+[base]
+input = /path/to/input files #(fasta or fastq)
+adapter = 
+filetype = fastq
+bowtieindex = /path/to/bowtie_index
+refgenome = /path/to/ref_genome.fa
+species = bta 
+mature = 
+hairpin = 
+other = hsa
+randfold = 1
+mirbase = /path/to/mirbase_file
+overwrite = 0
+```
+
+## Usage in Python:
 ```
 from smallrnaseq import mirdeep2
-#run mirdeep2 on multiple fastq files, stored in inpath
-mirdeep2.run_multiple(inpath, fasta=False)
+
+#run mirdeep2 on multiple fastq files, stored in path
+mirdeep2.run_multiple(path, fasta=False)
+
 #get mirdeep results as a Pandas DataFrame
 df = mirdeep2.get_results(path)
+
 #filter the mirnas according to various parameters
 df = mirdeep2.filter_expr_results(score=0, freq=30, meanreads=500)
 ```
