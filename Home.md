@@ -1,0 +1,2 @@
+<img align="right" src=https://raw.githubusercontent.com/dmnfarrell/smallrnaseq/master/img/logo.png width=150px>
+**smallrnaseq** is a Python package containing methods for processing of small RNA seq data. The modules may prove useful to those wishing a convenient interface for small RNA or miRNA data analysis.
