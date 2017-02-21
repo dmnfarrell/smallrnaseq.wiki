@@ -2,16 +2,17 @@ Installing the package provides the command `smallrnaseq` in your path. This all
 
 ### Usage
 
-Usage solely involves setting up the config file and having your input files prepared. Running the command `smallrnaseq -r` will create a default config file for you. You can then edit this. Then run:
+Usage largely involves setting up the config file and having your input files prepared. Running the command `smallrnaseq -r` will create a default config file for you to work from. Just edit with a text editor and then to execute:
 
 ```
 smallrnaseq -c default.conf -r
 ```
 
-### Config file settings
+Several other functions are available from the command line without the config file, i.e. to collapse or trim reads. Type `smallrnaseq -h` to get a list of options.
 
-The advantage of configuration files is avoiding long commands that have to be re-typed or are prone to mistakes. Also the files can be kept to recall what setting we used or to copy them for another set of files.
-The current options available in the file are as follows. The meaning of each option is explained explained below.  If you are unsure or don't require a setting, leave it at the default.
+### Configuration file settings
+
+The advantage of configuration files is avoiding long commands that have to be re-typed or are prone to mistakes. Also the files can be kept to recall what setting we used or to copy them for another set of files. The current options available in the file are shown below. The meaning of each option is explained explained below.  If you are unsure or don't require an option value, leave it at the default. Options can be excluded from the file completely and defaults will be used but it's recommended to just leave unused options blank. You can also comment out lines with a '#' at the start if you want it to be ignored.
 
 ```
 [base]
@@ -31,6 +32,7 @@ mirbase = 0
 species = bta 
 pad5 = 3
 pad3 = 5
+sample_labels = 
 ```
 
 Settings explained:
@@ -53,13 +55,16 @@ Settings explained:
 |species | bta | mirbase species to use|
 |pad5 | 3 | 3' flanking bases to add when generating mature mirbase sequences |
 |pad3 | 5 | 5' flanking bases to add |
+|sample_labels | samplefile.txt | csv file with sample labels |
 
 ### Examples 
 
-**Example 1**
+#### Example 1
+
 Say we have a set of fastq files in the folder 'testfiles' that we want to count miRNAs in. We would simply set the options `mirbase = 1` and `path = testfiles`. If your file names are long and you want to replace them with short ids, set `add_labels = 1`. This also writes out a file called `samplelabels.csv` in the output folder. Note if just mapping to mirbase we don't have to set an index file since it is generated automatically.
 
-***Example 2***
+#### Example 2
+
 We want to count our reads using features in a reference genome. Provide the `ref_genome` name which should correspond to the index name of the reference sequence. We also need to set `features`, a set of features stored in a gtf, gff or bed file. Remember that the coordinates in this file must correspond to the reference sequence. See [[Feature counting]] for more information. 
 
 ### Outputs
