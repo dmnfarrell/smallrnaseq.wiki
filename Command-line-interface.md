@@ -73,23 +73,44 @@ The main outputs are csv files with the counts for each sample in a column, alon
 
 ### Differential expression
 
-This workflow is handled via some extra options not shown above for clarity. In the default file the additional options needed are in a separate [de] section. If you want to do differential expression analysis of the genes from your results you need to provide a sample label file, and which conditions you want to compare. The options are explained below. 
-
-```
-[de]
-sample_labels = 
-sep = ,
-sample_col = 
-factors_col = 
-conditions = 
-```
+This workflow is handled via some extra options not shown above for clarity. In the default file the additional options needed are in a separate [de] section. Most are blank by default. If you want to do differential expression analysis of the genes from your results the main thing you need to provide is a sample label file that matches the filenames you have analysed to the conditions. You then choose which conditions you want to compare. The options are explained below. 
 
 | name   | example value   | meaning  |
 |--------|-----------------|----------|
 |sample_labels = labels.txt | csv/text file with sample labels |
 |sep | , | separator for text file |
-|sample_col | file_name | column for sample file names |
-|factors_col | age | column for factor labels |
-|conditions | 3 months,6 months | conditions to compare from factor column |
+|sample_col | file_name | column for the sample file names |
+|factors_col | status | column for factor labels |
+|conditions | control,infected | conditions to compare from factor column (each replicate will have the same condition) |
 
 This analysis is run using the R edgeR package, so R must be installed. See [[Installing R]]
+
+#### Example
+The sample label file below shows how we use the above options. Our filenames are in the Run_s column. We want to compare the conditions 3 and 6 months samples in the age_s (the 'factor') column. mirna_mature_counts.csv is the file where counts from our mirna analysis are stored. This should have a column for each sample. Note that you could use counts output from any program as long as they are csv and have the right column names, see [[Result file format]].
+It is assumed you are using replicates.
+
+```
+Run_s	age_s	isolate_s
+SRR3457948	3 months	animal1
+SRR3457949	6 months	animal1
+SRR3457950	6 months	animal4
+SRR3457951	15 months	animal4
+SRR3457952	3 months	animal5
+SRR3457953	6 months	animal5
+SRR3457954	15 months	animal5
+SRR3457955	3 months	animal6
+SRR3457956	6 months	animal6
+...
+```
+
+So the config file will look like this:
+
+```
+[de]
+sample_labels = SraRunTable.txt
+sep = \t #tab delimiter
+count_file = mirna_mature_counts.csv
+sample_col = Run_s
+factors_col = age_s
+conditions = 3 months,6 months
+```
