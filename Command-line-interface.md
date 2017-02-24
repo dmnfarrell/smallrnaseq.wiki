@@ -50,8 +50,8 @@ Settings explained:
 |indexes | RFAM,mirbase-hsa | names of annotated library indexes to map to|
 |output | smrna_results | output folder for temp files|
 |counting | default | method of feature counting|
-|add_labels | 0 | whether to add labels to replace the file names in the results |
-|mirbase | 0 | map to mirbase only|
+|add_labels | 0 | whether to add labels to replace the file names in the results (0 or 1) |
+|mirbase | 0 | map to mirbase only (0 or 1)|
 |species | bta | mirbase species to use|
 |pad5 | 3 | 3' flanking bases to add when generating mature mirbase sequences |
 |pad3 | 5 | 5' flanking bases to add |
@@ -59,17 +59,17 @@ Settings explained:
 
 ### Examples 
 
-#### Example 1
+#### Mapping to one or more libraries of known RNAs
 
 Say we have a set of fastq files in the folder 'testfiles' that we want to count miRNAs in. We would simply set the options `mirbase = 1` and `path = testfiles`. If your file names are long and you want to replace them with short ids, set `add_labels = 1`. This also writes out a file called `samplelabels.csv` in the output folder. Note if just mapping to mirbase we don't have to set an index file since it is generated automatically.
 
-#### Example 2
+#### Mapping to a reference genome with small RNA features (advanced)
 
-We want to count our reads using features in a reference genome. Provide the `ref_genome` name which should correspond to the index name of the reference sequence. We also need to set `features`, a set of features stored in a gtf, gff or bed file. Remember that the coordinates in this file must correspond to the reference sequence. See [[Feature counting]] for more information. 
+There are some advantages to using a full reference genome in that it allows us to see of the reads align outside the target transcripts and we might therefore exclude them. Also we can normalise the read counts by the sum of all mapped reads. This depends on what features you have in the gtf file. To count our reads using features in a reference genome, provide the `ref_genome` name which should correspond to the index name of the reference sequence. We also need to set `features`, a set of features stored in a gtf, gff or bed file. Remember that the coordinates in this file must correspond to the reference sequence. See [[Counting features]] for more information. 
 
 ### Outputs
 
-The main outputs are csv files with the counts for each sample in a column, along with normalised count column. These csv files can be opened in a spreadsheet.
+The main outputs are csv files with the counts for each sample in a column, also produced is a 'long form' csv file with a separate row for every sample. These csv files can be opened in a spreadsheet. Temporary files such as collapsed read files are placed in a 'temp' folder inside the output folder.
 
 ### Differential expression
 
