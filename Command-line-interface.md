@@ -2,7 +2,7 @@ Installing the package provides the command `smallrnaseq` in your path. This all
 
 ### Usage
 
-Usage largely involves setting up the config file and having your input files prepared. Running the command `smallrnaseq -r` will create a default config file for you to work from. Just edit with a text editor and then to execute:
+Usage largely involves setting up the config file and having your input files prepared. Running the command `smallrnaseq -c default.conf` will create a new config file for you to work from if none exists. Just edit this with a text editor and then to execute:
 
 ```
 smallrnaseq -c default.conf -r
@@ -12,46 +12,53 @@ Several other functions are available from the command line without the config f
 
 ### Configuration file settings
 
-The advantage of configuration files is avoiding long commands that have to be re-typed or are prone to mistakes. Also the files can be kept to recall what setting we used or to copy them for another set of files. The current options available in the file are shown below. The meaning of each option is explained explained below.  If you are unsure or don't require an option value, leave it at the default. Options can be excluded from the file completely and defaults will be used but it's recommended to just leave unused options blank. You can also comment out lines with a '#' at the start if you want it to be ignored. The [base] heading should always be present an indicates a section of the file. (There is also a [de] section for some differential expression which can be ignored for other analyses).
+The advantage of configuration files is in avoiding long commands that have to be remembered or are prone to mistakes. Also the config files can be kept to recall what setting we used or to copy them for another set of files. The current options available in the file are shown below. The meaning of each option is explained explained below.  If you are unsure or don't require an option value, leave it at the default. Options can be excluded from the file completely and defaults will be used but it's recommended to just leave unused options blank. You can also comment out lines with a '#' at the start if you want it to be ignored. The [base] heading should always be present an indicates a section of the file. The [novel] section is for a few novel mirna prediction settings. The [de] section is used for  differential expression which can be ignored if you don't need that.
 
 ```
 [base]
-filename = 
-path = testfiles 
-filetype = fastq
-index_path = indexes 
-aligner = bowtie  
-bowtie_params = -v 1 --best 
-ref_genome =   
+filenames = 
+path = 
+overwrite = 0
+index_path = indexes
+libraries = 
+ref_fasta = 
 features = 
-indexes = RFAM,mirbase-hsa 
-output = smrna_results  
-counting = default
-add_labels = 0 
-mirbase = 0 
-species = bta 
+output = results
+add_labels = 1
+aligner = bowtie
+aligner_params = -v 1 --best
+mirna = 0
+species = hsa
 pad5 = 3
 pad3 = 5
+
+[novel]
+score_cutoff = 0.8
+read_cutoff = 50
+
+[de]
 sample_labels = 
+sep = ,
+sample_col = 
+factors_col = 
+conditions = 
 ```
 
 Settings explained:
 
 | name   | example value   | meaning  |
 |--------|-----------------|----------|
-|filename |  test.fastq | input fastq file with reads |
-|path | testfiles | folder containing fastq files instead of a single file|
-|filetype | fastq
+|filenames |  test.fastq | input fastq file(s) with reads |
+|path | testfiles | folder containing fastq files instead of listing files|
 |index_path | indexes | location of bowtie or subread indexes |
 |aligner | bowtie | which aligner to use, bowtie or subread|
 |bowtie_params | -v 1 --best | alignment parameters|
-|ref_genome | hg19 | reference genome index name|
+|ref_fasta | hg19 | reference genome fasta file, optional|
+|libraries | RFAM_human,mirbase-hsa | names of annotated library indexes to map to|
 |features | Homo_sapiens.GRCh37.75.gtf | genome annotation file |
-|indexes | RFAM,mirbase-hsa | names of annotated library indexes to map to|
 |output | smrna_results | output folder for temp files|
-|counting | default | method of feature counting|
-|add_labels | 0 | whether to add labels to replace the file names in the results (0 or 1) |
-|mirbase | 0 | map to mirbase only (0 or 1)|
+|add_labels | 1 | whether to add labels to replace the file names in the results (0 or 1) |
+|mirna | 0 | run mirna counting workflow (0 or 1)|
 |species | bta | mirbase species to use|
 |pad5 | 3 | 3' flanking bases to add when generating mature mirbase sequences |
 |pad3 | 5 | 5' flanking bases to add |
@@ -61,7 +68,17 @@ Settings explained:
 
 #### Mapping to one or more libraries of known RNAs
 
-Say we have a set of fastq files in the folder 'testfiles' that we want to count miRNAs in. We would simply set the options `mirbase = 1` and `path = testfiles`. If your file names are long and you want to replace them with short ids, set `add_labels = 1`. This also writes out a file called `samplelabels.csv` in the output folder. Note if just mapping to mirbase we don't have to set an index file since it is generated automatically.
+This will simply consist of setting the `libraries` option to match the names of files you have created aligner indexes for. You can download RNA annotations in fasta format from http://rnacentral.org/. The index files should be placed in the `index_path` folder. To create an index using bowtie you supply a fasta file and the indexes are placed in a folder called 'indexes'. You can move them to another folder if needed:
+
+```
+smallrnaseq -b myrnas.fa 
+```
+
+By default file names are replaced with short ids of the form s01, s02, etc. This also writes out a file called `sample_labels.csv` in the output folder. Set `add_labels = 0` if you don't want this behaviour.
+
+#### Mapping to known miRNAs and finding novel miRs
+
+Say we have a set of fastq files in the folder 'testfiles' that we want to count miRNAs in. We would set the options `mirna = 1` and `path = testfiles`. Note if just mapping to mirbase mature/precursor sequence you don't have to create an index file since it is generated automatically. If you are using any other libraries you should create the aligner index first. For novel miRNA discovery we need the reference genome and index for that.
 
 #### Mapping to a reference genome with small RNA features (advanced)
 
