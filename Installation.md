@@ -13,6 +13,7 @@ On all operating systems installations of Python should include the pip tool. If
 
 ### Optional dependencies
 * pycogent
+* scikit-learn
 
 _For python 3 installs_
 
@@ -24,7 +25,16 @@ You will also need the future package. Run `pip install future` to install them.
 
 ## Linux
 
-Using pip should work well but for matplotlib you may require more packages such as python headers for compiling the extension. You might need the tk8.6-dev package to provide the tkagg backend.
+### Ubuntu
+
+### Fedora
+
+You will likely need to run the following commands before everything works. These are mostly needed for HTSeq to install:
+
+```
+sudo dnf install zlib-devel bzip2-devel xz-devel samtools swig redhat-rpm-config python-devel
+pip install cython pysam
+```
 
 ## Windows
 
