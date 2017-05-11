@@ -1,6 +1,6 @@
-On all operating systems installations of Python should include the pip tool. If not use your distributions package manager to install pip first. Then a simple call as follows should install all dependencies:
+On most linux operating systems installations of Python should include the pip tool. If not use your distributions package manager to install pip first. Then the simple call below should install all dependencies. However if this fails see the linux section below for commands to run for installing any pre-requisites that might not be on your system. We hope to provide a snap package that will simplify installation.
 
-    pip install smallrnaseq
+```pip install smallrnaseq```
 
 ### Required dependencies
 
@@ -8,40 +8,39 @@ On all operating systems installations of Python should include the pip tool. If
 * pandas
 * matplotlib
 * seaborn (requires scipy)
-* biopython
 * HTSeq
-
-### Optional dependencies
-* pycogent
 * scikit-learn
 
 _For python 3 installs_
 
-You need to use the command pip3 instead if python 2 is also on your system, like in Ubuntu. When installing packages with apt you likely need to specify python 3. e.g. python3-numpy instead of python-numpy.
+You may need to use the command pip3 instead if python 2 is also on your system, like in Ubuntu. When installing packages with apt you likely need to specify python 3. e.g. python3-numpy instead of python-numpy.
 
 _For python 2.7 ONLY_
 
-You will also need the future package. Run `pip install future` to install them. 
+You might also need the future package. Run `pip install future` to install. 
 
 ## Linux
+If pip fails you can run the following commands first to fix likely missing packages. These are mainly needed for HTSeq to install. Then run pip again.
 
 ### Ubuntu
 
-### Fedora
+```
+sudo apt install python-dev samtools BEDtools liblzma-dev libbz2-dev zlib1g-dev python-scipy
+sudo pip install smallrnaseq
+```
 
-You will likely need to run the following commands before everything works. These are mostly needed for HTSeq to install:
+### Fedora
 
 ```
 sudo dnf install zlib-devel bzip2-devel xz-devel samtools swig redhat-rpm-config python-devel
-pip install cython pysam
+sudo pip install cython pysam
+sudo pip install smallrnaseq
 ```
 
 ## Windows
 
-packages should install ok with the pip installer. In windows pip.exe is located under C:\Python34\Scripts. The future package is needed for python 2.7. If you have problems with matplotlib it is may be easier to install matplotlib in windows using the binary installer rather than using pip. You can download this [here](http://matplotlib.org/downloads.html). Pick the appropriate file for your python version  e.g. 'matplotlib-1.4.3.win32-py3.4.exe' for python 3.4.
-
-Note that the Python pydata stack can also be installed at once using [miniconda](http://conda.pydata.org/miniconda.html). This includes a version of Python itself.
+In theory this package will work on Windows but has not been tested. If you are a windows user it is recommended to use linux running inside virtualbox. See http://www.makeuseof.com/tag/how-to-use-virtualbox/
 
 ## Mac OSX (not tested yet)
 
-Miniconda is recommended. To use it download and run the Mac OS X installer from http://conda.pydata.org/miniconda.html. The installer will automatically configure your system to use the Anaconda Python. You can then use pip to install the package as above.
+Miniconda is recommended. To use it download and run the Mac OS X installer from http://conda.pydata.org/miniconda.html. The installer will automatically configure your system to use the Anaconda Python. You can then use pip to install the package as above. Please 
