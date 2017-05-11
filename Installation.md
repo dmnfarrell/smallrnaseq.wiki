@@ -27,6 +27,7 @@ If pip fails you can run the following commands first to fix likely missing pack
 ```
 sudo apt install python-dev samtools BEDtools liblzma-dev libbz2-dev zlib1g-dev python-scipy
 sudo pip install smallrnaseq
+sudo apt install bowtie
 ```
 
 ### Fedora
@@ -35,6 +36,7 @@ sudo pip install smallrnaseq
 sudo dnf install zlib-devel bzip2-devel xz-devel samtools swig redhat-rpm-config python-devel
 sudo pip install cython pysam
 sudo pip install smallrnaseq
+sudo dnf install bowtie
 ```
 
 ## Windows
