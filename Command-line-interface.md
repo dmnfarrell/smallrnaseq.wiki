@@ -1,5 +1,12 @@
 Installing the package provides the command `smallrnaseq` in your path. This allows users is a command line interface to the library without the need for any Python coding at all. It provides a set of pre-defined functions with parameters specified in a text configuration file.
 
+#### Table of Contents  
+* [Usage](#usage)  
+* [Configuration](#configuration-file-settings)
+* [Examples](#examples)
+* [Outputs](#outputs)
+* [Differential Expression](#differential-expression)
+
 ### Usage
 
 Usage largely involves setting up the config file and having your input files prepared. Running the command `smallrnaseq -c default.conf` will create a new config file for you to work from if none exists. Just edit this with a text editor and then to execute:
