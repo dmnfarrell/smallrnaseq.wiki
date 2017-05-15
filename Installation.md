@@ -38,11 +38,26 @@ sudo pip install cython pysam
 sudo pip install smallrnaseq
 sudo dnf install bowtie
 ```
+## Mac OSX
+
+You will need to make sure you have Python. Anaconda is recommended as it provides most of the package requirements built in. Follow these steps in order:
+
+* Download and run the Mac OS X installer from https://www.continuum.io/downloads. The installer will automatically configure your system to use the Anaconda Python. Close the terminal and start a new one.
+* You should then add the bioconda channels:
+```
+conda config --add channels conda-forge
+conda config --add channels defaults
+conda config --add channels r
+conda config --add channels bioconda
+```
+* Type this command to install the remaining requirements:
+```conda install pybedtools bx-python HTseq```
+* smallrnaseq can then be installed using pip:
+```pip install smallrnaseq```
+
+### bowtie on OSX:
+You can install bowtie with conda too but it may hang or give an error on the latest version of OSX (Sierra). Running ```conda install bowtie=1.1.2``` will install the older version which seems to work.
 
 ## Windows
 
 In theory this package will work on Windows but has not been tested. If you are a windows user it is recommended to use linux running inside virtualbox. See http://www.makeuseof.com/tag/how-to-use-virtualbox/
-
-## Mac OSX (not tested yet)
-
-Miniconda is recommended. To use it download and run the Mac OS X installer from http://conda.pydata.org/miniconda.html. The installer will automatically configure your system to use the Anaconda Python. You can then use pip to install the package as above. Please 
