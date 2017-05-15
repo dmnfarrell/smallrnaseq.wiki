@@ -19,7 +19,7 @@ Several other functions are available from the command line without the config f
 
 ### Configuration file settings
 
-The advantage of configuration files is in avoiding long commands that have to be remembered or are prone to mistakes. Also the config files can be kept to recall what setting we used or to copy them for another set of files. The current options available in the file are shown below. The meaning of each option is explained explained below.  If you are unsure or don't require an option value, leave it at the default. Options can be excluded from the file completely and defaults will be used but it's recommended to just leave unused options blank. You can also comment out lines with a '#' at the start if you want it to be ignored. The [base] heading should always be present an indicates a section of the file. The [novel] section is for a few novel mirna prediction settings. The [de] section is used for  differential expression which can be ignored if you don't need that.
+The advantage of configuration files is in avoiding long commands that have to be remembered or are prone to mistakes. Also the config files can be kept to recall what setting we used or to copy them for another set of files. The current options available in the file are shown below. The meaning of each option is explained explained below.  If you are unsure or don't require an option value, leave it at the default. Options can be excluded from the file completely and defaults will be used but it's recommended to just leave unused options blank. You can also comment out lines with a '#' at the start if you want it to be ignored. The [base] heading should always be present an indicates a section of the file. The [aligner] section is for setting alignment parameters on a per library basis if you need to. The [novel] section is for a few novel mirna prediction settings. The [de] section is used for  differential expression which can be ignored if you don't need that.
 
 ```
 [base]
@@ -33,11 +33,14 @@ features =
 output = results
 add_labels = 1
 aligner = bowtie
-aligner_params = -v 1 --best
 mirna = 0
 species = hsa
 pad5 = 3
 pad3 = 5
+
+[aligner]
+default_params = -v 1 --best
+mirna_params = -v 1 -a --best --strata --norc
 
 [novel]
 score_cutoff = 0.8
@@ -59,7 +62,6 @@ Settings explained:
 |path | testfiles | folder containing fastq files instead of listing files|
 |index_path | indexes | location of bowtie or subread indexes |
 |aligner | bowtie | which aligner to use, bowtie or subread|
-|bowtie_params | -v 1 --best | alignment parameters|
 |ref_fasta | hg19 | reference genome fasta file, optional|
 |libraries | RFAM_human,mirbase-hsa | names of annotated library indexes to map to|
 |features | Homo_sapiens.GRCh37.75.gtf | genome annotation file |
@@ -70,6 +72,8 @@ Settings explained:
 |pad5 | 3 | 3' flanking bases to add when generating mature mirbase sequences |
 |pad3 | 5 | 5' flanking bases to add |
 |sample_labels | samplefile.txt | csv file with sample labels |
+|default_params | -v 1 --best | default alignment parameters|
+|mirna_params | -v 1 -a --best --strata --norc | default miRNA alignment parameters|
 
 ### Examples 
 
