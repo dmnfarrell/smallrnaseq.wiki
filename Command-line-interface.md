@@ -101,7 +101,13 @@ The main outputs are csv files with the counts for each sample in a column, also
 
 ### Differential expression
 
-This workflow is handled via some extra options not shown above for clarity. In the default file the additional options needed are in a separate [de] section. Most are blank by default. If you want to do differential expression analysis of the genes from your results the main thing you need to provide is a sample label file that matches the filenames you have analysed to the conditions. You then choose which conditions you want to compare. The options are explained below. 
+This workflow is done using a separate command and via some extra options not shown above for clarity. To execute this type of analysis you must have done gene counting (e.g. miRNAs) and have the results in a csv file. The analysis is then run using:
+
+```
+smallrnaseq -c default.conf -d
+```
+
+In the default file the additional options needed are in a separate [de] section. Most are blank by default. If you want to do differential expression analysis of the genes from your results the other main thing you need to provide is a **sample label file** that matches the filenames you have analysed to the conditions. You then choose which conditions you want to compare. The options are explained below. 
 
 | name   | example value   | meaning  |
 |--------|-----------------|----------|
@@ -115,7 +121,7 @@ This analysis is run using the R edgeR package, so R must be installed. See [[In
 
 #### Example
 The sample label file below shows how we use the above options. Our filenames are in the Run_s column. We want to compare the conditions 3 and 6 months samples in the age_s (the 'factor') column. mirna_mature_counts.csv is the file where counts from our mirna analysis are stored. This should have a column for each sample. Note that you could use counts output from any program as long as they are csv and have the right column names, see [[Result file format]].
-It is assumed you are using replicates.
+It is assumed you are using replicates. Note that column names are case sensitive.
 
 ```
 Run_s	age_s	isolate_s
