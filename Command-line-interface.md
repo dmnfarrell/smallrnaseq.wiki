@@ -111,8 +111,9 @@ In the default file the additional options needed are in a separate [de] section
 
 | name   | example value   | meaning  |
 |--------|-----------------|----------|
-|sample_labels = labels.txt | csv/text file with sample labels |
-|sep | , | separator for text file |
+|count_file | mirna_counts.csv | csv file with gene counts |
+|sample_labels | labels.txt | csv/text file with sample labels |
+|sep | , | separator for sample labels text file |
 |sample_col | file_name | column for the sample file names |
 |factors_col | status | column for factor labels |
 |conditions | control,infected | conditions to compare from factor column (each replicate will have the same condition) |
