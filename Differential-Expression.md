@@ -18,6 +18,25 @@ Sample of the SraRunTable.txt file:
 4  SAMN04908431   SRX1733735     20131794-1  SRR3457952   3 months  male    serum
 ```
 
+### Command line
+
+Assuming we have counted our mirnas we can the use the counts results and SraRunTable.txt meta data above to do differential expression. As discussed in the [[command line interface]] page you can call this workflow separately this way:
+
+```smallrnaseq -c default.conf -d```
+
+To compare the 3 month to 15 months time points we provide these sample column name and conditions in the config. We also tell it the name of the counts file and can use a cutoff for log fold changes. The config file [de] section would then look like this:
+
+```
+[de]
+sample_labels = SraRunTable.txt
+sep = \t #tab delimiter
+count_file = results/mirna_mature_counts.csv
+sample_col = Run_s
+factors_col = age_s
+conditions = 3 months,6 months
+cutoff = 1.5
+```
+
 ### Example code
 
 Assuming we have all the raw files, they need to be adapter trimmed. Optionally you can remove other ncrnas before counting your target rnas class, though that may not be advisable.
