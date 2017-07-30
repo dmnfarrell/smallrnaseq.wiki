@@ -29,12 +29,12 @@ To compare the 3 month to 15 months time points we provide these sample column n
 ```
 [de]
 sample_labels = SraRunTable.txt
-sep = \t #tab delimiter
+sep = tab #tab delimiter
 count_file = results/mirna_mature_counts.csv
 sample_col = Run_s
 factors_col = age_s
 conditions = 3 months,6 months
-cutoff = 1.5
+logfc_cutoff = 1.5
 ```
 
 ### Example code
