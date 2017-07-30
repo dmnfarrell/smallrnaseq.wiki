@@ -52,6 +52,7 @@ sep = ,
 sample_col = 
 factors_col = 
 conditions = 
+logfc_cutoff =
 ```
 
 Settings explained:
@@ -117,7 +118,7 @@ In the default file the additional options needed are in a separate [de] section
 |sample_col | file_name | column for the sample file names |
 |factors_col | status | column for factor labels |
 |conditions | control,infected | conditions to compare from factor column (each replicate will have the same condition) |
-|cutoff | 1.5 | cutoff for log fold changes (lower are ignored) |
+|logfc_cutoff | 1.5 | cutoff for log fold changes (lower are ignored) |
 
 This analysis is run using the R edgeR package, so R must be installed. See [[Installing R]]
 
@@ -144,10 +145,10 @@ So the config file will look like this:
 ```
 [de]
 sample_labels = SraRunTable.txt
-sep = \t #tab delimiter
+sep = tab #tab delimiter
 count_file = mirna_mature_counts.csv
 sample_col = Run_s
 factors_col = age_s
 conditions = 3 months,6 months
-cutoff = 1.5
+logfc_cutoff = 1.5
 ```
