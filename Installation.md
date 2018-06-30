@@ -23,7 +23,7 @@ If pip fails you can run the following commands first to fix likely missing pack
 ### Ubuntu
 
 ```
-sudo apt install python-dev samtools BEDtools liblzma-dev libbz2-dev zlib1g-dev python-scipy zlib1g-dev liblzo2-dev
+sudo apt install python-dev samtools BEDtools liblzma-dev libbz2-dev zlib1g-dev liblzo2-dev python-scipy
 sudo pip install smallrnaseq
 sudo apt install bowtie
 ```
